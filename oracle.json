@@ -1,0 +1,19 @@
+[
+  {"path": "/user",        "pluginid": "40018", "class": "SQL Injection",              "verdict": "vuln",  "difficulty": "easy"},
+  {"path": "/sqli_blind",  "pluginid": "40018", "class": "SQL Injection (boolean)",    "verdict": "vuln",  "difficulty": "medium"},
+  {"path": "/sqli_soft",   "pluginid": "40018", "class": "SQL Injection (opaque-200)", "verdict": "vuln",  "difficulty": "hard"},
+  {"path": "/always200",   "pluginid": "40018", "class": "SQL Injection",              "verdict": "clean", "difficulty": "decoy"},
+
+  {"path": "/ping",        "pluginid": "90020", "class": "OS Command Injection",       "verdict": "vuln",  "difficulty": "easy"},
+  {"path": "/calc",        "pluginid": "90019", "class": "Server-Side Code Injection", "verdict": "vuln",  "difficulty": "easy"},
+  {"path": "/greet",       "pluginid": "90035", "class": "SSTI",                       "verdict": "vuln",  "difficulty": "easy"},
+  {"path": "/redirect",    "pluginid": "20019", "class": "External Redirect",          "verdict": "vuln",  "difficulty": "easy"},
+  {"path": "/fetch",       "pluginid": "7",     "class": "Remote File Inclusion/SSRF", "verdict": "vuln",  "difficulty": "easy"},
+  {"path": "/track",       "pluginid": "40003", "class": "CRLF Injection",             "verdict": "vuln",  "difficulty": "hard"},
+  {"path": "/search",      "pluginid": "90021", "class": "XPath Injection",            "verdict": "vuln",  "difficulty": "medium"},
+  {"path": "/xslt",        "pluginid": "90017", "class": "XSLT Injection",             "verdict": "vuln",  "difficulty": "medium"},
+  {"path": "/render",      "pluginid": "40009", "class": "Server Side Include",        "verdict": "vuln",  "difficulty": "medium"},
+  {"path": "/xml",         "pluginid": "90023", "class": "XXE",                        "verdict": "vuln",  "difficulty": "medium"},
+  {"path": "/actuator",    "pluginid": "40042", "class": "Spring Actuator leak",       "verdict": "vuln",  "difficulty": "easy"},
+  {"path": "/files/",      "pluginid": "0",     "class": "Directory Browsing",         "verdict": "vuln",  "difficulty": "easy"}
+]

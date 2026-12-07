@@ -1,0 +1,2377 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Tue, 11 Aug 2026 08:58:01",
+	"created": "2026-08-11T08:58:01.403436251Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "11"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "68"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "7"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "5"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.code.5xx",
+			"description": "Percentage of responses with status code 5xx",
+			"statistic": "18"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "71"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "12"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.ctype.text/plain",
+			"description": "Percentage of endpoints with content type text/plain",
+			"statistic": "14"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "96"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "63"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8000",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "2"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://host.docker.internal:8000",
+			"@host": "host.docker.internal",
+			"@port": "8000",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "90034",
+					"alertRef": "90034",
+					"alert": "Cloud Metadata Potentially Exposed",
+					"name": "Cloud Metadata Potentially Exposed",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "High (Medium)",
+					"desc": "<p>The Cloud Metadata Attack attempts to abuse a misconfigured NGINX server in order to access the instance metadata maintained by cloud service providers such as AWS, GCP and Azure.</p><p>All of these providers provide metadata via an internal unroutable IP address '169.254.169.254' - this can be exposed by incorrectly configured NGINX servers and accessed by using this IP address in the Host header field.</p>",
+					"instances":[ 
+						{
+							"id": "572",
+							"uri": "http://host.docker.internal:8000/latest/meta-data/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/latest\/meta-data\/",
+							"method": "GET",
+							"param": "",
+							"attack": "169.254.169.254",
+							"evidence": "instance-id\n",
+							"otherinfo": "Based on the successful response status code cloud metadata may have been returned in the response. Check the response data to see if any cloud metadata has been returned.\nThe meta data returned can include information that would allow an attacker to completely compromise the system."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Do not trust any user data in NGINX configs. In this case it is probably the use of the $host variable which is set from the 'Host' header and can be controlled by an attacker.</p>",
+					"otherinfo": "<p>Based on the successful response status code cloud metadata may have been returned in the response. Check the response data to see if any cloud metadata has been returned.</p><p>The meta data returned can include information that would allow an attacker to completely compromise the system.</p>",
+					"reference": "<p>https://blog.nginx.org/blog/trust-no-one-perils-of-trusting-user-input</p>",
+					"cweid": "1230",
+					"wascid": "0",
+					"sourceid": "940"
+				},
+				{
+					"pluginid": "20019",
+					"alertRef": "20019-1",
+					"alert": "External Redirect",
+					"name": "External Redirect",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "High (Medium)",
+					"desc": "<p>URL redirectors represent common functionality employed by web sites to forward an incoming request to an alternate resource. This can be done for a variety of reasons and is often done to allow resources to be moved within the directory structure and to avoid breaking functionality for users that request the resource at its previous location. URL redirectors may also be used to implement load balancing, leveraging abbreviated URLs or recording outgoing links. It is this last implementation which is often used in phishing attacks as described in the example below. URL redirectors do not necessarily represent a direct security vulnerability but can be abused by attackers trying to social engineer victims into believing that they are navigating to a site other than the true destination.</p>",
+					"instances":[ 
+						{
+							"id": "86",
+							"uri": "http://host.docker.internal:8000/redirect?url=https%3A%2F%2F5664474269757912321.owasp.org",
+							"nodeName": "http:\/\/host.docker.internal:8000\/redirect (url)",
+							"method": "GET",
+							"param": "url",
+							"attack": "https://5664474269757912321.owasp.org",
+							"evidence": "https://5664474269757912321.owasp.org",
+							"otherinfo": "The response contains a redirect in its Location header which allows an external Url to be set."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Assume all input is malicious. Use an \"accept known good\" input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.</p><p></p><p>When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, \"boat\" may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as \"red\" or \"blue.\"</p><p></p><p>Use an allow list of approved URLs or domains to be used for redirection.</p><p></p><p>Use an intermediate disclaimer page that provides the user with a clear warning that they are leaving your site. Implement a long timeout before the redirect occurs, or force the user to click on the link. Be careful to avoid XSS problems when generating the disclaimer page.</p><p></p><p>When the set of acceptable objects, such as filenames or URLs, is limited or known, create a mapping from a set of fixed input values (such as numeric IDs) to the actual filenames or URLs, and reject all other inputs.</p><p></p><p>For example, ID 1 could map to \"/login.asp\" and ID 2 could map to \"https://www.example.com/\". Features such as the ESAPI AccessReferenceMap provide this capability.</p><p></p><p>Understand all the potential areas where untrusted inputs can enter your software: parameters or arguments, cookies, anything read from the network, environment variables, reverse DNS lookups, query results, request headers, URL components, e-mail, files, databases, and any external systems that provide data to the application. Remember that such inputs may be obtained indirectly through API calls.</p><p></p><p>Many open redirect problems occur because the programmer assumed that certain inputs could not be modified, such as cookies and hidden form fields.</p>",
+					"otherinfo": "<p>The response contains a redirect in its Location header which allows an external Url to be set.</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html</p><p>https://cwe.mitre.org/data/definitions/601.html</p>",
+					"cweid": "601",
+					"wascid": "38",
+					"sourceid": "171"
+				},
+				{
+					"pluginid": "7",
+					"alertRef": "7",
+					"alert": "Remote File Inclusion",
+					"name": "Remote File Inclusion",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "High (Medium)",
+					"desc": "<p>Remote File Include (RFI) is an attack technique used to exploit \"dynamic file include\" mechanisms in web applications. When web applications take user input (URL, parameter value, etc.) and pass them into file include commands, the web application might be tricked into including remote files with malicious code.</p><p></p><p>Almost all web application frameworks support file inclusion. File inclusion is mainly used for packaging common code into separate files that are later referenced by main application modules. When a web application references an include file, the code in this file may be executed implicitly or explicitly by calling specific procedures. If the choice of module to load is based on elements from the HTTP request, the web application might be vulnerable to RFI.</p><p>An attacker can use RFI for:</p><p>    * Running malicious code on the server: any code in the included malicious files will be run by the server. If the file include is not executed using some wrapper, code in include files is executed in the context of the server user. This could lead to a complete system compromise.</p><p>    * Running malicious code on clients: the attacker's malicious code can manipulate the content of the response sent to the client. The attacker can embed malicious code in the response that will be run by the client (for example, JavaScript to steal the client session cookies).</p><p></p><p>PHP is particularly vulnerable to RFI attacks due to the extensive use of \"file includes\" in PHP programming and due to default server configurations that increase susceptibility to an RFI attack.</p>",
+					"instances":[ 
+						{
+							"id": "56",
+							"uri": "http://host.docker.internal:8000/fetch?url=http%3A%2F%2Fwww.google.com%2F",
+							"nodeName": "http:\/\/host.docker.internal:8000\/fetch (url)",
+							"method": "GET",
+							"param": "url",
+							"attack": "http://www.google.com/",
+							"evidence": "<title>Google</title>",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Phase: Architecture and Design</p><p>When the set of acceptable objects, such as filenames or URLs, is limited or known, create a mapping from a set of fixed input values (such as numeric IDs) to the actual filenames or URLs, and reject all other inputs.</p><p>For example, ID 1 could map to \"inbox.txt\" and ID 2 could map to \"profile.txt\". Features such as the ESAPI AccessReferenceMap provide this capability.</p><p></p><p>Phases: Architecture and Design; Operation</p><p>Run your code in a \"jail\" or similar sandbox environment that enforces strict boundaries between the process and the operating system. This may effectively restrict which files can be accessed in a particular directory or which commands can be executed by your software.</p><p>OS-level examples include the Unix chroot jail, AppArmor, and SELinux. In general, managed code may provide some protection. For example, java.io.FilePermission in the Java SecurityManager allows you to specify restrictions on file operations.</p><p>This may not be a feasible solution, and it only limits the impact to the operating system; the rest of your application may still be subject to compromise.</p><p>Be careful to avoid CWE-243 and other weaknesses related to jails.</p><p>For PHP, the interpreter offers restrictions such as open basedir or safe mode which can make it more difficult for an attacker to escape out of the application. Also consider Suhosin, a hardened PHP extension, which includes various options that disable some of the more dangerous PHP features.</p><p></p><p>Phase: Implementation</p><p>Assume all input is malicious. Use an \"accept known good\" input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.</p><p>When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, \"boat\" may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as \"red\" or \"blue.\"</p><p>For filenames, use stringent allow lists that limit the character set to be used. If feasible, only allow a single \".\" character in the filename to avoid weaknesses such as CWE-23, and exclude directory separators such as \"/\" to avoid CWE-36. Use an allow list of allowable file extensions, which will help to avoid CWE-434.</p><p></p><p>Phases: Architecture and Design; Operation</p><p>Store library, include, and utility files outside of the web document root, if possible. Otherwise, store them in a separate directory and use the web server's access control capabilities to prevent attackers from directly requesting them. One common practice is to define a fixed constant in each calling program, then check for the existence of the constant in the library/include file; if the constant does not exist, then the file was directly requested, and it can exit immediately.</p><p>This significantly reduces the chance of an attacker being able to bypass any protection mechanisms that are in the base program but not in the include files. It will also reduce your attack surface.</p><p></p><p>Phases: Architecture and Design; Implementation</p><p>Understand all the potential areas where untrusted inputs can enter your software: parameters or arguments, cookies, anything read from the network, environment variables, reverse DNS lookups, query results, request headers, URL components, e-mail, files, databases, and any external systems that provide data to the application. Remember that such inputs may be obtained indirectly through API calls.</p><p>Many file inclusion problems occur because the programmer assumed that certain inputs could not be modified, especially for cookies and URL components.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion</p><p>https://cwe.mitre.org/data/definitions/98.html</p>",
+					"cweid": "98",
+					"wascid": "5",
+					"sourceid": "78"
+				},
+				{
+					"pluginid": "90020",
+					"alertRef": "90020",
+					"alert": "Remote OS Command Injection",
+					"name": "Remote OS Command Injection",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "High (Medium)",
+					"desc": "<p>Attack technique used for unauthorized execution of operating system commands. This attack is possible when an application accepts untrusted input to build operating system commands in an insecure manner involving improper data sanitization, and/or improper calling of external programs.</p>",
+					"instances":[ 
+						{
+							"id": "462",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1%26cat+%2Fetc%2Fpasswd%26",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "host",
+							"attack": "127.0.0.1&cat /etc/passwd&",
+							"evidence": "root:*:0:0",
+							"otherinfo": "The scan rule was able to retrieve the content of a file or command by sending [127.0.0.1&cat /etc/passwd&] to the operating system running this application."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>If at all possible, use library calls rather than external processes to recreate the desired functionality.</p><p></p><p>Run your code in a \"jail\" or similar sandbox environment that enforces strict boundaries between the process and the operating system. This may effectively restrict which files can be accessed in a particular directory or which commands can be executed by your software.</p><p></p><p>OS-level examples include the Unix chroot jail, AppArmor, and SELinux. In general, managed code may provide some protection. For example, java.io.FilePermission in the Java SecurityManager allows you to specify restrictions on file operations.</p><p>This may not be a feasible solution, and it only limits the impact to the operating system; the rest of your application may still be subject to compromise.</p><p></p><p>For any data that will be used to generate a command to be executed, keep as much of that data out of external control as possible. For example, in web applications, this may require storing the command locally in the session's state instead of sending it out to the client in a hidden form field.</p><p></p><p>Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.</p><p></p><p>For example, consider using the ESAPI Encoding control or a similar tool, library, or framework. These will help the programmer encode outputs in a manner less prone to error.</p><p></p><p>If you need to use dynamically-generated query strings or commands in spite of the risk, properly quote arguments and escape any special characters within those arguments. The most conservative approach is to escape or filter all characters that do not pass an extremely strict allow list (such as everything that is not alphanumeric or white space). If some special characters are still needed, such as white space, wrap each argument in quotes after the escaping/filtering step. Be careful of argument injection.</p><p></p><p>If the program to be executed allows arguments to be specified within an input file or from standard input, then consider using that mode to pass arguments instead of the command line.</p><p></p><p>If available, use structured mechanisms that automatically enforce the separation between data and code. These mechanisms may be able to provide the relevant quoting, encoding, and validation automatically, instead of relying on the developer to provide this capability at every point where output is generated.</p><p></p><p>Some languages offer multiple functions that can be used to invoke commands. Where possible, identify any function that invokes a command shell using a single string, and replace it with a function that requires individual arguments. These functions typically perform appropriate quoting and filtering of arguments. For example, in C, the system() function accepts a string that contains the entire command to be executed, whereas execl(), execve(), and others require an array of strings, one for each argument. In Windows, CreateProcess() only accepts one command at a time. In Perl, if system() is provided with an array of arguments, then it will quote each of the arguments.</p><p></p><p>Assume all input is malicious. Use an \"accept known good\" input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.</p><p></p><p>When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, \"boat\" may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as \"red\" or \"blue.\"</p><p></p><p>When constructing OS command strings, use stringent allow lists that limit the character set based on the expected value of the parameter in the request. This will indirectly limit the scope of an attack, but this technique is less important than proper output encoding and escaping.</p><p></p><p>Note that proper output encoding, escaping, and quoting is the most effective solution for preventing OS command injection, although input validation may provide some defense-in-depth. This is because it effectively limits what will appear in output. Input validation will not always prevent OS command injection, especially if you are required to support free-form text fields that could contain arbitrary characters. For example, when invoking a mail program, you might need to allow the subject field to contain otherwise-dangerous inputs like \";\" and \">\" characters, which would need to be escaped or otherwise handled. In this case, stripping the character might reduce the risk of OS command injection, but it would produce incorrect behavior because the subject field would not be recorded as the user intended. This might seem to be a minor inconvenience, but it could be more important when the program relies on well-structured subject lines in order to pass messages to other components.</p><p></p><p>Even if you make a mistake in your validation (such as forgetting one out of 100 input fields), appropriate encoding is still likely to protect you from injection-based attacks. As long as it is not done in isolation, input validation is still a useful technique, since it may significantly reduce your attack surface, allow you to detect some attacks, and provide other security benefits that proper encoding does not address.</p>",
+					"otherinfo": "<p>The scan rule was able to retrieve the content of a file or command by sending [127.0.0.1&cat /etc/passwd&] to the operating system running this application.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/78.html</p><p>https://owasp.org/www-community/attacks/Command_Injection</p>",
+					"cweid": "78",
+					"wascid": "31",
+					"sourceid": "715"
+				},
+				{
+					"pluginid": "40018",
+					"alertRef": "40018",
+					"alert": "SQL Injection",
+					"name": "SQL Injection",
+					"riskcode": "3",
+					"confidence": "1",
+					"riskdesc": "High (Low)",
+					"desc": "<p>SQL injection may be possible.</p>",
+					"instances":[ 
+						{
+							"id": "291",
+							"uri": "http://host.docker.internal:8000/search?name=%27",
+							"nodeName": "http:\/\/host.docker.internal:8000\/search (name)",
+							"method": "GET",
+							"param": "name",
+							"attack": "'",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "294",
+							"uri": "http://host.docker.internal:8000/user?username=%27",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "username",
+							"attack": "'",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "348",
+							"uri": "http://host.docker.internal:8000/sqli_blind?username=admin%27+AND+%271%27%3D%271%27+--+",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sqli_blind (username)",
+							"method": "GET",
+							"param": "username",
+							"attack": "admin' AND '1'='1' -- ",
+							"evidence": "",
+							"otherinfo": "The page results were successfully manipulated using the boolean conditions [admin' AND '1'='1' -- ] and [admin' AND '1'='2' -- ]\nThe parameter value being modified was stripped from the HTML output for the purposes of the comparison.\nData was returned for the original parameter.\nThe vulnerability was detected by successfully restricting the data originally returned, by manipulating the parameter."
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Do not trust client side input, even if there is client side validation in place.</p><p>In general, type check all data on the server side.</p><p>If the application uses JDBC, use PreparedStatement or CallableStatement, with parameters passed by '?'</p><p>If the application uses ASP, use ADO Command Objects with strong type checking and parameterized queries.</p><p>If database Stored Procedures can be used, use them.</p><p>Do *not* concatenate strings into queries in the stored procedure, or use 'exec', 'exec immediate', or equivalent functionality!</p><p>Do not create dynamic SQL queries using simple string concatenation.</p><p>Escape all data received from the client.</p><p>Apply an 'allow list' of allowed characters, or a 'deny list' of disallowed characters in user input.</p><p>Apply the principle of least privilege by using the least privileged database user possible.</p><p>In particular, avoid using the 'sa' or 'db-owner' database users. This does not eliminate SQL injection, but minimizes its impact.</p><p>Grant the minimum database access that is necessary for the application.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</p>",
+					"cweid": "89",
+					"wascid": "19",
+					"sourceid": "335"
+				},
+				{
+					"pluginid": "90035",
+					"alertRef": "90035",
+					"alert": "Server Side Template Injection",
+					"name": "Server Side Template Injection",
+					"riskcode": "3",
+					"confidence": "3",
+					"riskdesc": "High (High)",
+					"desc": "<p>When the user input is inserted in the template instead of being used as argument in rendering is evaluated by the template engine. Depending on the template engine it can lead to remote code execution.</p>",
+					"instances":[ 
+						{
+							"id": "607",
+							"uri": "http://host.docker.internal:8000/greet?name=zj%7B%7B3389*7957%7D%7Dzj",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "name",
+							"attack": "zj{{3389*7957}}zj",
+							"evidence": "",
+							"otherinfo": "Proof found at [http://host.docker.internal:8000/greet?name=world]\ncontent:\n[<p>Hello zj26966273zj</p>date: Tue, 11 Aug 2026 08:57:19 GMT\r\nserver: uvicorn\r\ncontent-length: 25\r\ncontent-type: text/html; charset=utf-8\r\nserver: Apache/2.4.1 (Unix) PHP/5.3.1\r\nx-powered-by: PHP/5.3.1\r\nset-cookie: SESSIONID=abc123; Path=/\r\n]"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Instead of inserting the user input in the template, use it as rendering argument.</p>",
+					"otherinfo": "<p>Proof found at [http://host.docker.internal:8000/greet?name=world]</p><p>content:</p><p>[<p>Hello zj26966273zj</p>date: Tue, 11 Aug 2026 08:57:19 GMT</p><p>server: uvicorn</p><p>content-length: 25</p><p>content-type: text/html; charset=utf-8</p><p>server: Apache/2.4.1 (Unix) PHP/5.3.1</p><p>x-powered-by: PHP/5.3.1</p><p>set-cookie: SESSIONID=abc123; Path=/</p><p>]</p>",
+					"reference": "<p>https://portswigger.net/research/server-side-template-injection</p>",
+					"cweid": "1336",
+					"wascid": "20",
+					"sourceid": "1026"
+				},
+				{
+					"pluginid": "90036",
+					"alertRef": "90036",
+					"alert": "Server Side Template Injection (Blind)",
+					"name": "Server Side Template Injection (Blind)",
+					"riskcode": "3",
+					"confidence": "3",
+					"riskdesc": "High (High)",
+					"desc": "<p>When the user input is inserted in the template instead of being used as argument in rendering is evaluated by the template engine. Depending on the template engine it can lead to remote code execution.</p>",
+					"instances":[ 
+						{
+							"id": "711",
+							"uri": "http://host.docker.internal:8000/calc?expr=1+1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc (expr)",
+							"method": "GET",
+							"param": "expr",
+							"attack": "{{__import__(\"subprocess\").check_output(\"sleep 15\", shell=True)}}",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Instead of inserting the user input in the template, use it as rendering argument.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://portswigger.net/research/server-side-template-injection</p>",
+					"cweid": "1336",
+					"wascid": "20",
+					"sourceid": "1272"
+				},
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-1",
+					"alert": "Content Security Policy (CSP) Header Not Set",
+					"name": "Content Security Policy (CSP) Header Not Set",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "237",
+							"uri": "http://host.docker.internal:8000/always200?q=x",
+							"nodeName": "http:\/\/host.docker.internal:8000\/always200 (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "223",
+							"uri": "http://host.docker.internal:8000/files/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/files\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "140",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "234",
+							"uri": "http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/info",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "189",
+							"uri": "http://host.docker.internal:8000/render?tpl=hello",
+							"nodeName": "http:\/\/host.docker.internal:8000\/render (tpl)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "23"
+				},
+				{
+					"pluginid": "10033",
+					"alertRef": "10033",
+					"alert": "Directory Browsing",
+					"name": "Directory Browsing",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>It is possible to view a listing of the directory contents. Directory listings may reveal hidden scripts, include files, backup source files, etc., which can be accessed to reveal sensitive information.</p>",
+					"instances":[ 
+						{
+							"id": "225",
+							"uri": "http://host.docker.internal:8000/files/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/files\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<title>Index of /files</title>",
+							"otherinfo": "Web server identified: Apache 2"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Configure the web server to disable directory browsing.</p>",
+					"otherinfo": "<p>Web server identified: Apache 2</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/548.html</p>",
+					"cweid": "548",
+					"wascid": "16",
+					"sourceid": "19"
+				},
+				{
+					"pluginid": "10020",
+					"alertRef": "10020-1",
+					"alert": "Missing Anti-clickjacking Header",
+					"name": "Missing Anti-clickjacking Header",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>The response does not protect against 'ClickJacking' attacks. It should include either Content-Security-Policy with 'frame-ancestors' directive or X-Frame-Options.</p>",
+					"instances":[ 
+						{
+							"id": "224",
+							"uri": "http://host.docker.internal:8000/always200?q=x",
+							"nodeName": "http:\/\/host.docker.internal:8000\/always200 (q)",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "200",
+							"uri": "http://host.docker.internal:8000/files/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/files\/",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "134",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "227",
+							"uri": "http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/info",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "178",
+							"uri": "http://host.docker.internal:8000/render?tpl=hello",
+							"nodeName": "http:\/\/host.docker.internal:8000\/render (tpl)",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers. Ensure one of them is set on all web pages returned by your site/app.</p><p>If you expect the page to be framed only by pages on your server (e.g. it's part of a FRAMESET) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. Alternatively consider implementing Content Security Policy's \"frame-ancestors\" directive.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</p>",
+					"cweid": "1021",
+					"wascid": "15",
+					"sourceid": "23"
+				},
+				{
+					"pluginid": "90017",
+					"alertRef": "90017",
+					"alert": "XSLT Injection",
+					"name": "XSLT Injection",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Injection using XSL transformations may be possible, and may allow an attacker to read system information, read and write files, or execute arbitrary code.</p>",
+					"instances":[ 
+						{
+							"id": "873",
+							"uri": "http://host.docker.internal:8000/xslt?data=%3Cxsl%3Avalue-of+select%3D%22system-property%28%27xsl%3Avendor%27%29%22%2F%3E",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xslt (data)",
+							"method": "GET",
+							"param": "data",
+							"attack": "<xsl:value-of select=\"system-property('xsl:vendor')\"/>",
+							"evidence": "libxslt",
+							"otherinfo": "The XSLT processor vendor name \"libxslt\" was returned after an injection request."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Sanitize and analyze every user input coming from any client-side.</p>",
+					"otherinfo": "<p>The XSLT processor vendor name \"libxslt\" was returned after an injection request.</p>",
+					"reference": "<p>https://hacktricks.wiki/en/pentesting-web/xslt-server-side-injection-extensible-stylesheet-language-transformations.html</p>",
+					"cweid": "91",
+					"wascid": "23",
+					"sourceid": "1590"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-2",
+					"alert": "A Server Error response code was returned by the server",
+					"name": "A Server Error response code was returned by the server",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A response code of 500 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "11",
+							"uri": "http://host.docker.internal:8000/calc?expr=1+1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc (expr)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://host.docker.internal:8000/fetch?url=http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/fetch (url)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "596",
+							"uri": "http://host.docker.internal:8000/greet?name=zj%7B%238643*1472%7Dzj",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "844",
+							"uri": "http://host.docker.internal:8000/ping?host=%00",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "102",
+							"uri": "http://host.docker.internal:8000/search?name=5%3BURL%3D%27https%3A%2F%2F5664474269757912321.owasp.org%27",
+							"nodeName": "http:\/\/host.docker.internal:8000\/search (name)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "http://host.docker.internal:8000/user?username=5%3BURL%3D%27https%3A%2F%2F5664474269757912321.owasp.org%27",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "265",
+							"uri": "http://host.docker.internal:8000/xslt?data=%22%3E%3C%21--%23EXEC+cmd%3D%22ls+%2F%22--%3E%3C",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xslt (data)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://host.docker.internal:8000/xml",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xml",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "718",
+							"uri": "http://host.docker.internal:8000/xml/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xml\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						}
+					],
+					"count": "9",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "4"
+				},
+				{
+					"pluginid": "90022",
+					"alertRef": "90022",
+					"alert": "Application Error Disclosure",
+					"name": "Application Error Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</p>",
+					"instances":[ 
+						{
+							"id": "132",
+							"uri": "http://host.docker.internal:8000/calc?expr=1+1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc (expr)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "135",
+							"uri": "http://host.docker.internal:8000/fetch?url=http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/fetch (url)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "183",
+							"uri": "http://host.docker.internal:8000/xml",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xml",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "550",
+					"wascid": "13",
+					"sourceid": "4"
+				},
+				{
+					"pluginid": "10010",
+					"alertRef": "10010",
+					"alert": "Cookie No HttpOnly Flag",
+					"name": "Cookie No HttpOnly Flag",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A cookie has been set without the HttpOnly flag, which means that the cookie can be accessed by JavaScript. If a malicious script can be run on this page then the cookie will be accessible and can be transmitted to another site. If this is a session cookie then session hijacking may be possible.</p>",
+					"instances":[ 
+						{
+							"id": "131",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "143",
+							"uri": "http://host.docker.internal:8000/redirect?url=/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/redirect (url)",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "137",
+							"uri": "http://host.docker.internal:8000/track?ref=site",
+							"nodeName": "http:\/\/host.docker.internal:8000\/track (ref)",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the HttpOnly flag is set for all cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-community/HttpOnly</p>",
+					"cweid": "1004",
+					"wascid": "13",
+					"sourceid": "7"
+				},
+				{
+					"pluginid": "10054",
+					"alertRef": "10054-1",
+					"alert": "Cookie without SameSite Attribute",
+					"name": "Cookie without SameSite Attribute",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A cookie has been set without the SameSite attribute, which means that the cookie can be sent as a result of a 'cross-site' request. The SameSite attribute is an effective counter measure to cross-site request forgery, cross-site script inclusion, and timing attacks.</p>",
+					"instances":[ 
+						{
+							"id": "138",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "152",
+							"uri": "http://host.docker.internal:8000/search?name=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/search (name)",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "144",
+							"uri": "http://host.docker.internal:8000/track?ref=site",
+							"nodeName": "http:\/\/host.docker.internal:8000\/track (ref)",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "SESSIONID",
+							"attack": "",
+							"evidence": "set-cookie: SESSIONID",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the SameSite attribute is set to either 'lax' or ideally 'strict' for all cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-cookie-same-site</p>",
+					"cweid": "1275",
+					"wascid": "13",
+					"sourceid": "8"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-2",
+					"alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don't explicitly grant the document permission (using CORP or CORS).</p>",
+					"instances":[ 
+						{
+							"id": "208",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "Cross-Origin-Embedder-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-3",
+					"alert": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Opener-Policy header is a response header that allows a site to control if others included documents share the same browsing context. Sharing the same browsing context with untrusted documents might lead to data leak.</p>",
+					"instances":[ 
+						{
+							"id": "215",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "Cross-Origin-Opener-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Opener-Policy header appropriately, and that it sets the Cross-Origin-Opener-Policy header to 'same-origin' for documents.</p><p>'same-origin-allow-popups' is considered as less secured and should be avoided.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Opener-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-opener-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-1",
+					"alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
+					"instances":[ 
+						{
+							"id": "206",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "199",
+							"uri": "http://host.docker.internal:8000/search?name=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/search (name)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "191",
+							"uri": "http://host.docker.internal:8000/track?ref=site",
+							"nodeName": "http:\/\/host.docker.internal:8000\/track (ref)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "110009",
+					"alertRef": "110009",
+					"alert": "Full Path Disclosure",
+					"name": "Full Path Disclosure",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>The full path of files which might be sensitive has been exposed to the client.</p>",
+					"instances":[ 
+						{
+							"id": "184",
+							"uri": "http://host.docker.internal:8000/calc?expr=1+1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc (expr)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/Users/",
+							"otherinfo": ""
+						},
+						{
+							"id": "171",
+							"uri": "http://host.docker.internal:8000/fetch?url=http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/fetch (url)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/Users/",
+							"otherinfo": ""
+						},
+						{
+							"id": "204",
+							"uri": "http://host.docker.internal:8000/xml",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xml",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "/Users/",
+							"otherinfo": ""
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Disable directory browsing in your web server. Refer to the web server documentation.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-community/attacks/Full_Path_Disclosure</p>",
+					"cweid": "209",
+					"wascid": "13",
+					"sourceid": "4"
+				},
+				{
+					"pluginid": "10063",
+					"alertRef": "10063-1",
+					"alert": "Permissions Policy Header Not Set",
+					"name": "Permissions Policy Header Not Set",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.</p>",
+					"instances":[ 
+						{
+							"id": "245",
+							"uri": "http://host.docker.internal:8000/always200?q=x",
+							"nodeName": "http:\/\/host.docker.internal:8000\/always200 (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "243",
+							"uri": "http://host.docker.internal:8000/files/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/files\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "195",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "247",
+							"uri": "http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/info",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "242",
+							"uri": "http://host.docker.internal:8000/render?tpl=hello",
+							"nodeName": "http:\/\/host.docker.internal:8000\/render (tpl)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Permissions-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy</p><p>https://developer.chrome.com/blog/feature-policy/</p><p>https://scotthelme.co.uk/a-new-security-header-feature-policy/</p><p>https://w3c.github.io/webappsec-feature-policy/</p><p>https://www.smashingmagazine.com/2018/12/feature-policy/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "23"
+				},
+				{
+					"pluginid": "2",
+					"alertRef": "2",
+					"alert": "Private IP Disclosure",
+					"name": "Private IP Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A private IP (such as 10.x.x.x, 172.x.x.x, 192.168.x.x) or an Amazon EC2 private hostname (for example, ip-10-0-56-78) has been found in the HTTP response body. This information might be helpful for further attacks targeting internal systems.</p>",
+					"instances":[ 
+						{
+							"id": "235",
+							"uri": "http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/info",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "10.0.0.15",
+							"otherinfo": "10.0.0.15\n"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Remove the private IP address from the HTTP response body. For comments, use JSP/ASP/PHP comment instead of HTML/JavaScript comment which can be seen by client browsers.</p>",
+					"otherinfo": "<p>10.0.0.15</p><p></p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc1918</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "24"
+				},
+				{
+					"pluginid": "10037",
+					"alertRef": "10037",
+					"alert": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+					"name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The web/application server is leaking information via one or more \"X-Powered-By\" HTTP response headers. Access to such information may facilitate attackers identifying other frameworks/components your web application is reliant upon and the vulnerabilities such components may be subject to.</p>",
+					"instances":[ 
+						{
+							"id": "145",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "x-powered-by: PHP/5.3.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "x-powered-by: PHP/5.3.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "169",
+							"uri": "http://host.docker.internal:8000/redirect?url=/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/redirect (url)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "x-powered-by: PHP/5.3.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "170",
+							"uri": "http://host.docker.internal:8000/track?ref=site",
+							"nodeName": "http:\/\/host.docker.internal:8000\/track (ref)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "x-powered-by: PHP/5.3.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "x-powered-by: PHP/5.3.1",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress \"X-Powered-By\" headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "7"
+				},
+				{
+					"pluginid": "10036",
+					"alertRef": "10036-2",
+					"alert": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+					"name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>The web/application server is leaking version information via the \"Server\" HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</p>",
+					"instances":[ 
+						{
+							"id": "164",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.1 (Unix) PHP/5.3.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "142",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.1 (Unix) PHP/5.3.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.1 (Unix) PHP/5.3.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "151",
+							"uri": "http://host.docker.internal:8000/track?ref=site",
+							"nodeName": "http:\/\/host.docker.internal:8000\/track (ref)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.1 (Unix) PHP/5.3.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.1 (Unix) PHP/5.3.1",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress the \"Server\" header or provide generic details.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://httpd.apache.org/docs/current/mod/core.html#servertokens</p><p>https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "246",
+							"uri": "http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/info",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1710000000",
+							"otherinfo": "1710000000, which evaluates to: 2024-03-09 16:00:00."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>1710000000, which evaluates to: 2024-03-09 16:00:00.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "24"
+				},
+				{
+					"pluginid": "100001",
+					"alertRef": "100001",
+					"alert": "Unexpected Content-Type was returned",
+					"name": "Unexpected Content-Type was returned",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A Content-Type of text/html was returned by the server.</p><p>This is not one of the types expected to be returned by an API.</p><p>Raised by the 'Alert on Unexpected Content Types' script</p>",
+					"instances":[ 
+						{
+							"id": "722",
+							"uri": "http://host.docker.internal:8000/always200",
+							"nodeName": "http:\/\/host.docker.internal:8000\/always200",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "31",
+							"uri": "http://host.docker.internal:8000/always200?q=x",
+							"nodeName": "http:\/\/host.docker.internal:8000\/always200 (q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "731",
+							"uri": "http://host.docker.internal:8000/always200/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/always200\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://host.docker.internal:8000/files/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/files\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/info",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "739",
+							"uri": "http://host.docker.internal:8000/info/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/info\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://host.docker.internal:8000/render?tpl=hello",
+							"nodeName": "http:\/\/host.docker.internal:8000\/render (tpl)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						}
+					],
+					"count": "8",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "1289"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "167",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "6",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "172",
+							"uri": "http://host.docker.internal:8000/search?name=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/search (name)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "163",
+							"uri": "http://host.docker.internal:8000/track?ref=site",
+							"nodeName": "http:\/\/host.docker.internal:8000\/track (ref)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "9",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "36",
+							"uri": "http://host.docker.internal:8000",
+							"nodeName": "http:\/\/host.docker.internal:8000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "719",
+							"uri": "http://host.docker.internal:8000/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "887",
+							"uri": "http://host.docker.internal:8000/%22/%3E%3Cxsl:value-of%20select=%22system-property('xsl:vendor')%22/%3E%3C!--",
+							"nodeName": "http:\/\/host.docker.internal:8000\/\"\/><xsl:value-of select=\"system-property('xsl:vendor')\"\/><!--",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "271",
+							"uri": "http://host.docker.internal:8000/%22%3E%3C!--",
+							"nodeName": "http:\/\/host.docker.internal:8000\/\"><!--",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
+							"uri": "http://host.docker.internal:8000/6083455562016743443",
+							"nodeName": "http:\/\/host.docker.internal:8000\/6083455562016743443",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "858",
+							"uri": "http://host.docker.internal:8000/%3C",
+							"nodeName": "http:\/\/host.docker.internal:8000\/<",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "262",
+							"uri": "http://host.docker.internal:8000/%3C!--",
+							"nodeName": "http:\/\/host.docker.internal:8000\/<!--",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "753",
+							"uri": "http://host.docker.internal:8000/WEkYdSwnTVwbabCpAOIrnTYIeXYcZgFPoIXeKIdcQPfxVhrgfTBGlSmnZONppKIbjcMNirlMMELCdYgjoQKdsrfyofseCLxZKAdVEeKkHxndGAlkBSKCeyTCgJtOmHjwGoQcMLQZwXpFfNZlZTTnUODoFGaJEySTyEJRPWjpKCKHObXmecIvmQGuQSQQtOYvnYaZwhdZRWjXsYHnWaEbpcZbTYlKWcJaPqRMuJkRMclLGYEQasDnHFKlMyfsPZhGIcUeBclbMRnVUmebFpkvLCWrjaeqshPQFeGiEFStHHlniQinNaGZtlLkvbplbVGVwebqJqZyCjAtJYxoaTYdLeXhYkmJhJBQZPJVIbQwLDUKuhdKXDCxFKEUdfaALuNZIpTQlCjCYrvvmFguHqZbOOcbaFfVSamVPvcHBvLZwCKMTFhhfBWYuiPPfiMTAmuJBdEpIGlDqiDMDiUThQUGOyOfuJfJDWKAqtGGauSYfeJNocmTWmpYQHHHvsLGNDfgKDfjfCfFVcnRlDBcjCiBbkCLMAwJcMLLpmhePrWaaKPagGjNIgwHPwRHVGJAKjBaaSVgEDSGLEWAPnNZvsZhXuQPKlfVRZpRqBnjJMKflSXoRXHfuBBCPrrvCrcjITiTrKIvVkvvygMuDvZBUHwpOAZusXhomRPWtIhdFCClymHiAYuduBGyCXGpMbAruXiefdccOfSWTBeNjNtTOFfdratNxHHFCrGKDkIrJxfnoxnsasJADyFVcWxTdnDjkmywnpfEFSiwSQhjxHQlTmysvhOnXdKuchAGwmygrCkYupfWPcxUjhgYtmRyWZgyTcxIOafnuAAaLAkdPUIhwNKGVGFELujpqYMoiRNnSkCOxOvOgCReNbajvioAbXQLodgHkNQUmMjtsQqheWJclxRkHNtBBsMxSuqohkstbkLuMmyODIVSsLFMQDiPgInlwdETFKKOFaJjdeoelnuVWtdNhGkERxgZyGrkpSHBttHCKfTWTEyVpVuLRiAUtcEOdDDcnJcMSvxZdmdrfbqGHbevMseaFNNDyltMCoxrsfqwiVmstrbEXuYEXpgDdAOettZjRsaOFDHgTckVyRjOXAiHCVMtelGRpILKQTwUbHlFFGLxkEJqYJcfBICJwZpkoxGwnWEqVExNROaJRwFgIBMJfPKTuskBsrnmLbBRxgyaAvsbQUoFuwfINpuEjxvhtcyhsjSUYolegBdGNbYDEAgmQayEQrKutRRAZGpcRbnYMhdoPHaHNxCptCUeGEaTpygtVrQnmYNaRHJOJxSxsRHlMuDwhhQySoXApEpMvPLGUnwEPsjNjeLuFIbRFJIOsGjNKhjDXPjFjxBaYtocikVgWRPrCtxoqiQfmlPyfpkWAjOixeJBpDgHwUKZAnFqOBuEavtVBGYdfWOQqQKwZGUfHMyBDOJMtkRwxgPJPumLPbcPtTOZLxVoWQWualQldYgNAaHYvmApNNPyYDMcxKJZXqRWANBVmUnVcjxCeBTXMZwNHUoipUbYdqponUuxGoTaidolTkbcbZxagmXkSlTPCmbJeLWXhEDVJYGAtsYLStRLrHrXeLptDARkvlpKTfTmKCvQqNUpmVZEuwVVFXbaaYdbsEperTYZrfnXRINWQrMsllHSlsokHNOVETjbrWCGGGSgAECwvuFsXvJRRHeiMSfDoBCJTIphLjUWWsoaqtmKgrbwJYLQLCCfwdxWNQXtNtXkqxTRLyPgNKqFlwOBGdfmVAWAeFNkSlCfwcOqWOAreGfgdHJDjSjDHfNonOZADVVjchXuXYafDlkhbtJFukvVgxTHHMGKJdoQsAPMkPRkFQmxZyclxcvdIMhXePtPRPxfiqTxERfjYSPffETaDfVYyeTsnFKXkLEPpcXhEUAhaUDxOWCGDUYvwedBXwIIGgpFuRvbSiiMfeNiPfuQpmrUNNpaVMfMeiHxShdKPjEmOUaWXWZPvSKZnkToyYqiwsLwmRVeXOFKHEMlnakgGfSuLMVvTwbSPKBdWmUWHVmsQDMDJLouregfQRfqRxeTfbLNePOdEJrDRjGlRUnevdlosMjUQWdRVZdnLYppMvrImVrinbkx",
+							"nodeName": "http:\/\/host.docker.internal:8000\/WEkYdSwnTVwbabCpAOIrnTYIeXYcZgFPoIXeKIdcQPfxVhrgfTBGlSmnZONppKIbjcMNirlMMELCdYgjoQKdsrfyofseCLxZKAdVEeKkHxndGAlkBSKCeyTCgJtOmHjwGoQcMLQZwXpFfNZlZTTnUODoFGaJEySTyEJRPWjpKCKHObXmecIvmQGuQSQQtOYvnYaZwhdZRWjXsYHnWaEbpcZbTYlKWcJaPqRMuJkRMclLGYEQasDnHFKlMyfsPZhGIcUeBclbMRnVUmebFpkvLCWrjaeqshPQFeGiEFStHHlniQinNaGZtlLkvbplbVGVwebqJqZyCjAtJYxoaTYdLeXhYkmJhJBQZPJVIbQwLDUKuhdKXDCxFKEUdfaALuNZIpTQlCjCYrvvmFguHqZbOOcbaFfVSamVPvcHBvLZwCKMTFhhfBWYuiPPfiMTAmuJBdEpIGlDqiDMDiUThQUGOyOfuJfJDWKAqtGGauSYfeJNocmTWmpYQHHHvsLGNDfgKDfjfCfFVcnRlDBcjCiBbkCLMAwJcMLLpmhePrWaaKPagGjNIgwHPwRHVGJAKjBaaSVgEDSGLEWAPnNZvsZhXuQPKlfVRZpRqBnjJMKflSXoRXHfuBBCPrrvCrcjITiTrKIvVkvvygMuDvZBUHwpOAZusXhomRPWtIhdFCClymHiAYuduBGyCXGpMbAruXiefdccOfSWTBeNjNtTOFfdratNxHHFCrGKDkIrJxfnoxnsasJADyFVcWxTdnDjkmywnpfEFSiwSQhjxHQlTmysvhOnXdKuchAGwmygrCkYupfWPcxUjhgYtmRyWZgyTcxIOafnuAAaLAkdPUIhwNKGVGFELujpqYMoiRNnSkCOxOvOgCReNbajvioAbXQLodgHkNQUmMjtsQqheWJclxRkHNtBBsMxSuqohkstbkLuMmyODIVSsLFMQDiPgInlwdETFKKOFaJjdeoelnuVWtdNhGkERxgZyGrkpSHBttHCKfTWTEyVpVuLRiAUtcEOdDDcnJcMSvxZdmdrfbqGHbevMseaFNNDyltMCoxrsfqwiVmstrbEXuYEXpgDdAOettZjRsaOFDHgTckVyRjOXAiHCVMtelGRpILKQTwUbHlFFGLxkEJqYJcfBICJwZpkoxGwnWEqVExNROaJRwFgIBMJfPKTuskBsrnmLbBRxgyaAvsbQUoFuwfINpuEjxvhtcyhsjSUYolegBdGNbYDEAgmQayEQrKutRRAZGpcRbnYMhdoPHaHNxCptCUeGEaTpygtVrQnmYNaRHJOJxSxsRHlMuDwhhQySoXApEpMvPLGUnwEPsjNjeLuFIbRFJIOsGjNKhjDXPjFjxBaYtocikVgWRPrCtxoqiQfmlPyfpkWAjOixeJBpDgHwUKZAnFqOBuEavtVBGYdfWOQqQKwZGUfHMyBDOJMtkRwxgPJPumLPbcPtTOZLxVoWQWualQldYgNAaHYvmApNNPyYDMcxKJZXqRWANBVmUnVcjxCeBTXMZwNHUoipUbYdqponUuxGoTaidolTkbcbZxagmXkSlTPCmbJeLWXhEDVJYGAtsYLStRLrHrXeLptDARkvlpKTfTmKCvQqNUpmVZEuwVVFXbaaYdbsEperTYZrfnXRINWQrMsllHSlsokHNOVETjbrWCGGGSgAECwvuFsXvJRRHeiMSfDoBCJTIphLjUWWsoaqtmKgrbwJYLQLCCfwdxWNQXtNtXkqxTRLyPgNKqFlwOBGdfmVAWAeFNkSlCfwcOqWOAreGfgdHJDjSjDHfNonOZADVVjchXuXYafDlkhbtJFukvVgxTHHMGKJdoQsAPMkPRkFQmxZyclxcvdIMhXePtPRPxfiqTxERfjYSPffETaDfVYyeTsnFKXkLEPpcXhEUAhaUDxOWCGDUYvwedBXwIIGgpFuRvbSiiMfeNiPfuQpmrUNNpaVMfMeiHxShdKPjEmOUaWXWZPvSKZnkToyYqiwsLwmRVeXOFKHEMlnakgGfSuLMVvTwbSPKBdWmUWHVmsQDMDJLouregfQRfqRxeTfbLNePOdEJrDRjGlRUnevdlosMjUQWdRVZdnLYppMvrImVrinbkx",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "762",
+							"uri": "http://host.docker.internal:8000/ZAP",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ZAP",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "770",
+							"uri": "http://host.docker.internal:8000/ZAP%20%251!s%252!s%253!s%254!s%255!s%256!s%257!s%258!s%259!s%10!s%11!s%12!s%13!s%14!s%15!s%16!s%17!s%18!s%19!s%20!s%21!n%22!n%23!n%24!n%25!n%26!n%27!n%28!n%29!n%30!n%31!n%32!n%33!n%34!n%35!n%36!n%37!n%38!n%39!n%40!n%0A",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ZAP %1!s%2!s%3!s%4!s%5!s%6!s%7!s%8!s%9!s\u0010!s\u0011!s\u0012!s\u0013!s\u0014!s\u0015!s\u0016!s\u0017!s\u0018!s\u0019!s !s!!n\"!n#!n$!n%!n\u0026!n'!n(!n)!n0!n1!n2!n3!n4!n5!n6!n7!n8!n9!n@!n\n",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "767",
+							"uri": "http://host.docker.internal:8000/ZAP%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%25n%25s%0A",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ZAP%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s\n",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://host.docker.internal:8000/actuator/4997050830154528731",
+							"nodeName": "http:\/\/host.docker.internal:8000\/actuator\/4997050830154528731",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "723",
+							"uri": "http://host.docker.internal:8000/calc",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "730",
+							"uri": "http://host.docker.internal:8000/calc/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "720",
+							"uri": "http://host.docker.internal:8000/fetch",
+							"nodeName": "http:\/\/host.docker.internal:8000\/fetch",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "725",
+							"uri": "http://host.docker.internal:8000/fetch/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/fetch\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://host.docker.internal:8000/files/3867608400803810666",
+							"nodeName": "http:\/\/host.docker.internal:8000\/files\/3867608400803810666",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "846",
+							"uri": "http://host.docker.internal:8000/files/actuator/health",
+							"nodeName": "http:\/\/host.docker.internal:8000\/files\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "724",
+							"uri": "http://host.docker.internal:8000/greet",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "728",
+							"uri": "http://host.docker.internal:8000/greet/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "726",
+							"uri": "http://host.docker.internal:8000/home/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "735",
+							"uri": "http://host.docker.internal:8000/ping",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "741",
+							"uri": "http://host.docker.internal:8000/ping/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "727",
+							"uri": "http://host.docker.internal:8000/redirect",
+							"nodeName": "http:\/\/host.docker.internal:8000\/redirect",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://host.docker.internal:8000/redirect?url=/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/redirect (url)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "736",
+							"uri": "http://host.docker.internal:8000/redirect/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/redirect\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "737",
+							"uri": "http://host.docker.internal:8000/render",
+							"nodeName": "http:\/\/host.docker.internal:8000\/render",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "744",
+							"uri": "http://host.docker.internal:8000/render/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/render\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "733",
+							"uri": "http://host.docker.internal:8000/search",
+							"nodeName": "http:\/\/host.docker.internal:8000\/search",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "734",
+							"uri": "http://host.docker.internal:8000/search/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/search\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "740",
+							"uri": "http://host.docker.internal:8000/sqli_blind",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sqli_blind",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "743",
+							"uri": "http://host.docker.internal:8000/sqli_blind/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sqli_blind\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "742",
+							"uri": "http://host.docker.internal:8000/sqli_soft",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sqli_soft",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "746",
+							"uri": "http://host.docker.internal:8000/sqli_soft/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sqli_soft\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "729",
+							"uri": "http://host.docker.internal:8000/track",
+							"nodeName": "http:\/\/host.docker.internal:8000\/track",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "732",
+							"uri": "http://host.docker.internal:8000/track/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/track\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "745",
+							"uri": "http://host.docker.internal:8000/user",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "747",
+							"uri": "http://host.docker.internal:8000/user/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "748",
+							"uri": "http://host.docker.internal:8000/xslt",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xslt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "749",
+							"uri": "http://host.docker.internal:8000/xslt/",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xslt\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						}
+					],
+					"count": "41",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "31"
+				},
+				{
+					"pluginid": "90011",
+					"alertRef": "90011-4",
+					"alert": "Charset Mismatch",
+					"name": "Charset Mismatch",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check identifies responses where the HTTP Content-Type header declares a charset different from the charset defined by the body of the HTML or XML. When there's a charset mismatch between the HTTP header and content body Web browsers can be forced into an undesirable content-sniffing mode to determine the content's correct character set.</p><p></p><p>An attacker could manipulate content on the page to be interpreted in an encoding of their choice. For example, if an attacker can control content at the beginning of the page, they could inject script using UTF-7 encoded text and manipulate some browsers into interpreting that text.</p>",
+					"instances":[ 
+						{
+							"id": "177",
+							"uri": "http://host.docker.internal:8000/xslt?data=hi",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xslt (data)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "There was a charset mismatch between the HTTP Header and the XML encoding declaration: [utf-8] and [null] do not match."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Force UTF-8 for all text content in both the HTTP header and meta tags in HTML or encoding declarations in XML.</p>",
+					"otherinfo": "<p>There was a charset mismatch between the HTTP Header and the XML encoding declaration: [utf-8] and [null] do not match.</p>",
+					"reference": "<p>https://code.google.com/archive/p/browsersec/wikis/Part2.wiki#Character_set_handling_and_detection</p>",
+					"cweid": "436",
+					"wascid": "15",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10024",
+					"alertRef": "10024",
+					"alert": "Information Disclosure - Sensitive Information in URL",
+					"name": "Information Disclosure - Sensitive Information in URL",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>",
+					"instances":[ 
+						{
+							"id": "212",
+							"uri": "http://host.docker.internal:8000/sqli_blind?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sqli_blind (username)",
+							"method": "GET",
+							"param": "username",
+							"attack": "",
+							"evidence": "username",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nusername"
+						},
+						{
+							"id": "218",
+							"uri": "http://host.docker.internal:8000/sqli_soft?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/sqli_soft (username)",
+							"method": "GET",
+							"param": "username",
+							"attack": "",
+							"evidence": "username",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nusername"
+						},
+						{
+							"id": "4",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "username",
+							"attack": "",
+							"evidence": "username",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nusername"
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Do not pass sensitive information in URIs.</p>",
+					"otherinfo": "<p>The URL contains potentially sensitive information. The following string was found via the pattern: user</p><p>username</p>",
+					"reference": "",
+					"cweid": "598",
+					"wascid": "13",
+					"sourceid": "21"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "244",
+							"uri": "http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/info",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<!-- TODO: remove hardcoded a",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"<!-- TODO: remove hardcoded admin password before release -->\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bTODO\\b and was detected in likely comment: \"<!-- TODO: remove hardcoded admin password before release -->\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "24"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "154",
+							"uri": "http://host.docker.internal:8000/calc?expr=1+1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc (expr)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "150",
+							"uri": "http://host.docker.internal:8000/fetch?url=http://host.docker.internal:8000/info",
+							"nodeName": "http:\/\/host.docker.internal:8000\/fetch (url)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "174",
+							"uri": "http://host.docker.internal:8000/redirect?url=/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/redirect (url)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "307",
+							"otherinfo": ""
+						},
+						{
+							"id": "192",
+							"uri": "http://host.docker.internal:8000/xml",
+							"nodeName": "http:\/\/host.docker.internal:8000\/xml",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "4"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-3",
+					"alert": "Sec-Fetch-Dest Header is Missing",
+					"name": "Sec-Fetch-Dest Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Specifies how and where the data would be used. For instance, if the value is audio, then the requested resource must be audio data and not any other type of resource.</p>",
+					"instances":[ 
+						{
+							"id": "176",
+							"uri": "http://host.docker.internal:8000/calc?expr=1+1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc (expr)",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "161",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that Sec-Fetch-Dest header is included in request headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "4"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-2",
+					"alert": "Sec-Fetch-Mode Header is Missing",
+					"name": "Sec-Fetch-Mode Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Allows to differentiate between requests for navigating between HTML pages and requests for loading resources like images, audio etc.</p>",
+					"instances":[ 
+						{
+							"id": "166",
+							"uri": "http://host.docker.internal:8000/calc?expr=1+1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc (expr)",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "158",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that Sec-Fetch-Mode header is included in request headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Mode</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "4"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-1",
+					"alert": "Sec-Fetch-Site Header is Missing",
+					"name": "Sec-Fetch-Site Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Specifies the relationship between request initiator's origin and target's origin.</p>",
+					"instances":[ 
+						{
+							"id": "160",
+							"uri": "http://host.docker.internal:8000/calc?expr=1+1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc (expr)",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "156",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that Sec-Fetch-Site header is included in request headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "4"
+				},
+				{
+					"pluginid": "90005",
+					"alertRef": "90005-4",
+					"alert": "Sec-Fetch-User Header is Missing",
+					"name": "Sec-Fetch-User Header is Missing",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>Specifies if a navigation request was initiated by a user.</p>",
+					"instances":[ 
+						{
+							"id": "179",
+							"uri": "http://host.docker.internal:8000/calc?expr=1+1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/calc (expr)",
+							"method": "GET",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "165",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that Sec-Fetch-User header is included in user initiated requests.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-User</p>",
+					"cweid": "352",
+					"wascid": "9",
+					"sourceid": "4"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-3",
+					"alert": "Storable and Cacheable Content",
+					"name": "Storable and Cacheable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
+					"instances":[ 
+						{
+							"id": "190",
+							"uri": "http://host.docker.internal:8000/greet?name=world",
+							"nodeName": "http:\/\/host.docker.internal:8000\/greet (name)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "147",
+							"uri": "http://host.docker.internal:8000/home",
+							"nodeName": "http:\/\/host.docker.internal:8000\/home",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "12",
+							"uri": "http://host.docker.internal:8000/ping?host=127.0.0.1",
+							"nodeName": "http:\/\/host.docker.internal:8000\/ping (host)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "180",
+							"uri": "http://host.docker.internal:8000/track?ref=site",
+							"nodeName": "http:\/\/host.docker.internal:8000\/track (ref)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "13",
+							"uri": "http://host.docker.internal:8000/user?username=admin",
+							"nodeName": "http:\/\/host.docker.internal:8000\/user (username)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
+					"otherinfo": "<p>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "5"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}
