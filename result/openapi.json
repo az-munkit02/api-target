@@ -6,7 +6,7 @@
   },
   "servers": [
     {
-      "url": "http://host.docker.internal:8000"
+      "url": "https://api-mk.armour0.com"
     }
   ],
   "paths": {
