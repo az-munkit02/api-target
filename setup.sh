@@ -21,13 +21,13 @@ if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   echo "[setup] Docker build + run on :${PORT}"
   docker build -t "$IMAGE" .
   docker rm -f "$IMAGE" >/dev/null 2>&1 || true
-  docker run -d --name "$IMAGE" -p "${PORT}:8000" "$IMAGE"
+  docker run -d --name "$IMAGE" -p "${PORT}:8000" -e BASE_URL="$BASE_URL" "$IMAGE"
 else
   echo "[setup] no Docker -> local venv on :${PORT}"
   [ -d .venv ] || python3 -m venv .venv
   ./.venv/bin/pip install -q -r requirements.txt
   lsof -ti "tcp:${PORT}" | xargs kill -9 2>/dev/null || true
-  nohup ./.venv/bin/python -m uvicorn app:app --host 0.0.0.0 --port "$PORT" > app.log 2>&1 &
+  BASE_URL="$BASE_URL" nohup ./.venv/bin/python -m uvicorn app:app --host 0.0.0.0 --port "$PORT" > app.log 2>&1 &
 fi
 
 # health gate: fail loudly if the app never comes up

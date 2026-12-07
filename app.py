@@ -6,6 +6,7 @@ throwaway/local box: /calc and /ping are genuine RCE, /fetch is real SSRF.
 
 ponytail: one file, one route per rule. No auth, no abstractions on purpose.
 """
+import os
 import re
 import sqlite3
 import subprocess
@@ -17,12 +18,15 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from jinja2 import Template
 from lxml import etree
 
-# servers URL is what ZAP attacks after importing the spec FILE. host.docker.internal
-# lets a ZAP-in-docker reach the app running on the host (macOS/Win Docker Desktop).
+# servers URL is what the scanner attacks after reading the spec. It MUST be the
+# URL the scanner can actually reach the app at, so it is env-driven: set BASE_URL
+# when hosting (e.g. BASE_URL=https://api-mk.armour0.com). Default = local Docker
+# Desktop (host.docker.internal) for on-box ZAP scanning.
+BASE_URL = os.environ.get("BASE_URL", "http://host.docker.internal:8000").rstrip("/")
 app = FastAPI(
     title="Vuln API Target",
     version="1.0.0",
-    servers=[{"url": "http://host.docker.internal:8000"}],
+    servers=[{"url": BASE_URL}],
 )
 
 # ---- in-memory data for the injection endpoints ----
